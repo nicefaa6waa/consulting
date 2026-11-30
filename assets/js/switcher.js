@@ -10,13 +10,14 @@
 (function () {
   "use strict";
 
-  /* ---- The available designs ---- */
+/* ---- The available designs ---- */
   var DESIGNS = [
     { file: "index.html",    name: "Executive Navy",  note: "Premium \u00b7 Navy & Gold",     swatch: ["#0a1f3c", "#c6a15b"] },
     { file: "design-2.html", name: "Editorial Ivory", note: "Light \u00b7 Magazine",          swatch: ["#f7f4ee", "#1a1a1a"] },
     { file: "design-3.html", name: "Midnight Glass",  note: "Dark \u00b7 Glassmorphism",      swatch: ["#0b1410", "#3ddc97"] },
     { file: "design-4.html", name: "Grid Bold",       note: "Swiss \u00b7 High-contrast",     swatch: ["#ffffff", "#111111"] },
-    { file: "design-5.html", name: "Orbit 3D",        note: "Interactive \u00b7 3D Motion",   swatch: ["#05070f", "#6ea8ff"] }
+    { file: "design-5.html", name: "Orbit 3D",        note: "Interactive \u00b7 3D Motion",   swatch: ["#05070f", "#6ea8ff"] },
+    { file: "design-7.html", name: "Obsidian 3D",     note: "Luxury \u00b7 WebGL & Gold",     swatch: ["#050811", "#d4af37"] }
   ];
 
   var STORE_KEY = "aa-design-preview";
