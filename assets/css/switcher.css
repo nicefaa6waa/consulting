@@ -1,0 +1,224 @@
+/* =========================================================
+   A&A Consulting Group — Design Switcher
+   Floating control (bottom-right) that lets you preview the
+   different website designs. Namespaced with .ds- so it can
+   load safely on top of any of the design stylesheets.
+   ========================================================= */
+
+.ds-fab,
+.ds-panel,
+.ds-panel * {
+  box-sizing: border-box;
+}
+
+.ds-fab {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 9999;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.7);
+  background: linear-gradient(150deg, #10305c 0%, #061527 100%);
+  color: #e6cf95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: 600 14px/1 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 14px 34px rgba(6, 21, 39, 0.45);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease;
+}
+.ds-fab:hover,
+.ds-fab:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 20px 44px rgba(6, 21, 39, 0.55);
+  outline: none;
+}
+.ds-fab svg {
+  width: 25px;
+  height: 25px;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ds-fab[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+.ds-fab::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  animation: dsPulse 3s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes dsPulse {
+  0% { transform: scale(0.9); opacity: 0.75; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.ds-tip {
+  position: fixed;
+  right: 96px;
+  bottom: 40px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(6, 21, 39, 0.94);
+  color: #f2e6c8;
+  font: 500 12.5px/1.2 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  border: 1px solid rgba(198, 161, 91, 0.35);
+}
+.ds-tip.is-visible { opacity: 1; transform: none; }
+
+/* ---- Panel ---- */
+.ds-panel {
+  position: fixed;
+  right: 26px;
+  bottom: 98px;
+  z-index: 9999;
+  width: 312px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #17202e;
+  border: 1px solid rgba(10, 31, 60, 0.1);
+  box-shadow: 0 30px 70px rgba(6, 21, 39, 0.32);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.98);
+  transform-origin: bottom right;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.28s;
+}
+.ds-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.ds-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ds-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b08c3f;
+}
+.ds-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #7b8494;
+}
+.ds-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: #f2f4f7;
+  color: #5b6472;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ds-close:hover { background: #e6e9ee; color: #17202e; }
+
+.ds-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-opt {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #f6f7f9;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+.ds-opt:hover { background: #eef0f4; transform: translateX(2px); }
+.ds-opt[aria-current="true"] {
+  border-color: rgba(198, 161, 91, 0.85);
+  background: rgba(198, 161, 91, 0.1);
+}
+
+.ds-sw {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(10, 31, 60, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.ds-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ds-name { font-size: 13.5px; font-weight: 600; color: #17202e; }
+.ds-note { font-size: 11.5px; color: #7b8494; }
+
+.ds-check {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: #b08c3f;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ds-opt[aria-current="true"] .ds-check { opacity: 1; }
+
+.ds-foot {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #eceef2;
+  font-size: 11px;
+  color: #98a0ae;
+  text-align: center;
+}
+
+/* ---- Mobile: bottom sheet ---- */
+@media (max-width: 520px) {
+  .ds-fab { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+  .ds-tip { display: none; }
+  .ds-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 82px;
+    width: auto;
+    max-width: none;
+    max-height: 68vh;
+    overflow-y: auto;
+    transform-origin: bottom center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-fab, .ds-fab svg, .ds-panel, .ds-opt, .ds-tip { transition: none !important; }
+  .ds-fab::before { animation: none !important; }
+}
