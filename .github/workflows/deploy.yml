@@ -1,0 +1,41 @@
+name: Deploy to GitHub Pages
+
+# Build & publish this static site to GitHub Pages.
+# No build step is needed — the repo is plain HTML + CSS + vanilla JS.
+
+on:
+  push:
+    branches: [main]          # deploy on every push to main
+  workflow_dispatch:          # allow manual runs from the Actions tab
+
+permissions:
+  contents: read              # check out the repo
+  pages: write                # publish to GitHub Pages
+  id-token: write             # OIDC token for the Pages deployment
+
+concurrency:
+  group: pages                # only one deployment at a time
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # Upload the site. The repo root is the web root; index.html is the home page.
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
